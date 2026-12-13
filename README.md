@@ -2,6 +2,18 @@
 
 > Hệ thống tối ưu hóa lịch trình du lịch đa ngày thông minh sử dụng thuật toán OR-Tools (CVRPTW), LLM Intent Extraction, PostGIS Spatial Search, và hệ thống kiểm chuẩn chất lượng trải nghiệm du lịch Việt Nam độc quyền.
 
+## Tổng quan nhanh
+
+| | |
+| --- | --- |
+| **Bài toán** | Người đi du lịch nói một câu tự do ("3 ngày ở Huế, thích ẩm thực, tránh nắng trưa, ngân sách vừa phải") và muốn nhận một lịch trình theo ngày **thật sự đi được**: đúng giờ mở cửa, đủ thời gian di chuyển, không kiệt sức. |
+| **Hệ thống làm gì** | LLM trích yêu cầu thành JSON có kiểu (Instructor + Pydantic) → PostGIS + pgvector tìm địa điểm phù hợp → OR-Tools giải bài toán định tuyến có khung thời gian (CVRPTW) trên khoảng cách thật từ OSRM → bộ kiểm chuẩn chất lượng, tự chèn điểm nghỉ, sinh 3 phương án (cân bằng, tiết kiệm, thư thả) và lời thuyết minh tiếng Việt. |
+| **Kết quả** | Hệ thống 5 tầng chạy được đầu-cuối trên dữ liệu Thừa Thiên Huế; khoảng 250 test tự động; CI trên GitHub Actions; chạy bằng Docker Compose. |
+| **Vai trò của tôi** | **Nguyễn Quang Thắng – trưởng nhóm (8 thành viên)**: thiết kế kiến trúc, viết phần lớn lõi định tuyến và gateway, chia việc và review code. |
+| **Công nghệ** | Python, FastAPI, OR-Tools, OSRM, PostgreSQL + PostGIS + pgvector, OpenAI embeddings, Docker, GitHub Actions, React Native (Expo). |
+
+> Bản demo web trước đây trên Vercel hiện không còn chạy (cần cả máy chủ OSRM và PostGIS). Xem mục *Quick Start* bên dưới để chạy toàn bộ hệ thống trên máy.
+
 ---
 
 ## 📐 Kiến trúc hệ thống (System Architecture)
